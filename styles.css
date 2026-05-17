@@ -1,0 +1,260 @@
+:root {
+  color-scheme: dark;
+  --bg: #121416;
+  --panel: #1c2024;
+  --panel-border: #343b43;
+  --text: #f4f2ec;
+  --muted: #a9b0b7;
+  --accent: #ffd447;
+  --accent-strong: #ffe57a;
+  --danger: #ff6b6b;
+  --success: #63e6be;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 212, 71, 0.13), transparent 34rem),
+    linear-gradient(160deg, #17191d 0%, var(--bg) 58%, #0e1012 100%);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.game-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-panel {
+  display: grid;
+  width: min(100%, 1180px);
+  gap: 18px;
+}
+
+.status-bar {
+  align-items: end;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.top-right {
+  align-items: end;
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.game-setting {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 0.82rem;
+  font-weight: 800;
+  gap: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.game-setting select,
+.game-setting input {
+  appearance: none;
+  background: #2a3036;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  min-height: 38px;
+  min-width: 76px;
+  padding: 0 28px 0 12px;
+}
+
+.game-setting input {
+  max-width: 118px;
+  padding-right: 12px;
+}
+
+#levelSelect {
+  min-width: 116px;
+}
+
+#modeSelect {
+  min-width: 132px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+
+.score {
+  font-size: clamp(1.2rem, 3vw, 2.05rem);
+  font-weight: 850;
+  line-height: 1.08;
+  margin: 0;
+  text-align: left;
+  tabular-nums: lining-nums;
+}
+
+.message {
+  color: var(--muted);
+  font-size: clamp(0.95rem, 2vw, 1.08rem);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 34rem;
+  text-align: right;
+}
+
+.boards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.game-panel.solo .boards {
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+}
+
+.game-panel.solo [data-player="right"] {
+  display: none;
+}
+
+.player-board {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.player-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.player-header h2 {
+  font-size: clamp(1rem, 2vw, 1.28rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.player-header span {
+  align-items: center;
+  background: #2a3036;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  color: var(--accent);
+  display: inline-flex;
+  font-size: 0.92rem;
+  font-weight: 850;
+  height: 34px;
+  justify-content: center;
+  min-width: 42px;
+  padding: 0 10px;
+}
+
+canvas {
+  aspect-ratio: 1;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.38);
+  display: block;
+  max-width: 100%;
+  width: 100%;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+#startButton {
+  background: var(--accent);
+  color: #16130b;
+  font-size: 1.05rem;
+  font-weight: 800;
+  min-height: 52px;
+  min-width: min(100%, 320px);
+  padding: 0 28px;
+}
+
+#startButton:active {
+  transform: translateY(1px);
+}
+
+.win .score,
+.win .message {
+  color: var(--success);
+}
+
+.miss .message {
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .game-shell {
+    padding: 16px;
+  }
+
+  .status-bar {
+    align-items: start;
+    display: grid;
+  }
+
+  .message {
+    text-align: left;
+  }
+
+  .top-right {
+    justify-items: start;
+  }
+
+  .settings-row {
+    justify-content: flex-start;
+  }
+
+  .boards {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    justify-content: stretch;
+  }
+
+  #startButton {
+    width: 100%;
+  }
+}

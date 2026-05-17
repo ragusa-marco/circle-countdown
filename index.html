@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Circle Countdown</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-panel" aria-label="Circle countdown game">
+        <div class="status-bar">
+          <div>
+            <p class="label">Scores</p>
+            <p id="score" class="score">75</p>
+          </div>
+          <div class="top-right">
+            <div class="settings-row">
+              <label class="game-setting" for="modeSelect">
+                <span>Mode</span>
+                <select id="modeSelect" aria-label="Game mode">
+                  <option value="solo">Solo</option>
+                  <option value="multiplayer">Multiplayer</option>
+                </select>
+              </label>
+              <label class="game-setting" for="levelSelect">
+                <span>Level</span>
+                <select id="levelSelect" aria-label="Game level"></select>
+              </label>
+              <label class="game-setting" for="startCount">
+                <span>Start</span>
+                <input
+                  id="startCount"
+                  type="number"
+                  min="20"
+                  max="30000"
+                  step="1"
+                  value="75"
+                  aria-label="Starting countdown value"
+                />
+              </label>
+            </div>
+            <p id="message" class="message">Press space, click, or tap when the line hits the yellow dot.</p>
+          </div>
+        </div>
+
+        <div class="boards">
+          <article class="player-board" data-player="left">
+            <div class="player-header">
+              <h2>Player Left</h2>
+              <span>A</span>
+            </div>
+            <canvas
+              id="leftCanvas"
+              width="620"
+              height="620"
+              aria-label="Left player rotating line timing target"
+            ></canvas>
+          </article>
+
+          <article class="player-board" data-player="right">
+            <div class="player-header">
+              <h2>Player Right</h2>
+              <span>↑</span>
+            </div>
+            <canvas
+              id="rightCanvas"
+              width="620"
+              height="620"
+              aria-label="Right player rotating line timing target"
+            ></canvas>
+          </article>
+        </div>
+
+        <div class="controls">
+          <button id="startButton" type="button">Start</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
